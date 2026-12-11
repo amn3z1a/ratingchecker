@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор рейтинга студента</title>
+  <link rel="stylesheet" href="src/styles.css" />
+  <script defer src="src/calculator.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1>Калькулятор рейтинга</h1>
+      <p>Вводи баллы от 0 до 100 — всё считается автоматически</p>
+    </header>
+
+    <!-- ШАГ 1 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="step">1</span>
+        <h2>Рейтинг допуска</h2>
+      </div>
+
+      <div class="fields fields-3">
+        <label class="field">
+          <span class="field-label">РК 1</span>
+          <input id="rk1" type="text" inputmode="decimal" autocomplete="off" placeholder="0–100" />
+        </label>
+        <label class="field">
+          <span class="field-label">РК 2</span>
+          <input id="rk2" type="text" inputmode="decimal" autocomplete="off" placeholder="0–100" />
+        </label>
+        <label class="field">
+          <span class="field-label">Ср. текущая</span>
+          <input id="current" type="text" inputmode="decimal" autocomplete="off" placeholder="0–100" />
+        </label>
+      </div>
+
+      <div id="ratingResult" class="result" aria-live="polite"></div>
+    </section>
+
+    <!-- ШАГ 2 -->
+    <section class="card is-locked" id="examCard">
+      <div class="card-head">
+        <span class="step">2</span>
+        <h2>Итоговая оценка</h2>
+      </div>
+
+      <p class="lock-note" id="examLock">Сначала заполни шаг 1</p>
+
+      <div class="card-body">
+        <div class="fields">
+          <label class="field">
+            <span class="field-label">Балл за экзамен</span>
+            <input id="exam" type="text" inputmode="decimal" autocomplete="off" placeholder="0–100" />
+          </label>
+        </div>
+        <div id="finalResult" class="result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ШАГ 3 -->
+    <section class="card is-locked" id="targetCard">
+      <div class="card-head">
+        <span class="step">3</span>
+        <h2>Сколько нужно на экзамене?</h2>
+      </div>
+
+      <p class="lock-note" id="targetLock">Сначала заполни шаг 1</p>
+
+      <div class="card-body">
+        <ul class="targets" id="targetsList"></ul>
+
+        <div class="fields">
+          <label class="field">
+            <span class="field-label">Или введи желаемый итоговый балл</span>
+            <input id="target" type="text" inputmode="decimal" autocomplete="off" placeholder="например, 75" />
+          </label>
+        </div>
+        <div id="targetResult" class="result" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <details class="help">
+        <summary>Как это считается?</summary>
+        <div class="help-body">
+          <p><b>Рейтинг</b> = ((РК1 + РК2) / 2) × 0.4 + Ср.тек × 0.6</p>
+          <p><b>Итог</b> = Рейтинг × 0.6 + Экзамен × 0.4</p>
+          <ul>
+            <li>Рейтинг ниже 50 — недопуск к экзамену</li>
+            <li>50–69 — оценка 3</li>
+            <li>70–89 — оценка 4</li>
+            <li>90–100 — оценка 5</li>
+          </ul>
+        </div>
+      </details>
+      <button type="button" class="link-btn" id="clearBtn">Очистить</button>
+    </footer>
+  </main>
+</body>
+</html>

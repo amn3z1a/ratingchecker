@@ -1,0 +1,19 @@
+{
+  "name": "university-rating-calculator",
+  "version": "1.0.0",
+  "description": "Калькулятор рейтинга допуска, итоговой оценки и целевого балла за экзамен для студентов университета",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "university",
+    "rating",
+    "calculator",
+    "student",
+    "exam",
+    "grades"
+  ],
+  "license": "MIT"
+}
